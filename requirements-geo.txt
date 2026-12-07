@@ -1,0 +1,7 @@
+# Dipendenze opzionali per la georeferenziazione.
+# FRAGMIND legge già GeoTIFF (tag), world file (.pgw/.jgw/.tfw) e .prj senza GDAL.
+# Installare questo file solo se si vuole che rasterio venga usato come lettore
+# aggiuntivo per GeoTIFF con trasformazioni particolari.
+-r requirements.txt
+rasterio>=1.3,<2
+geopandas>=0.14,<2

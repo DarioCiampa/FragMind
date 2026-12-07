@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Se usi FRAGMIND in una pubblicazione, cita questa versione."
+title: "FRAGMIND: mappatura manuale dei blocchi e misure 2D"
+abstract: >-
+  Applicazione desktop offline per tracciare manualmente i blocchi su immagini
+  UAV e calcolare misure geometriche 2D, arrotondamento e frazione areale di
+  matrice. La versione 2.1.0 è una pre-release: la validazione
+  dell'arrotondamento sotto rumore di clic non è completata.
+authors:
+  - given-names: "Dario"
+    family-names: "Ciampalini"
+    orcid: "https://orcid.org/0009-0003-4235-0308"
+    affiliation: "University of Florence, Department of Earth Sciences"
+version: "2.1.0"
+date-released: "2026-12-07"
+license: "GPL-3.0-or-later"
+repository-code: "https://github.com/DarioCiampa/FRAGMIND"
+url: "https://github.com/DarioCiampa/FRAGMIND"
+keywords:
+  - sedimentology
+  - rock fragments
+  - roundness
+  - image analysis
+  - manual mapping

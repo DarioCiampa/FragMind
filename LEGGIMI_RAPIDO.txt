@@ -1,0 +1,60 @@
+FRAGMIND 2.1 – Mappatura manuale dei blocchi
+===========================================
+
+Avvio
+-----
+Fai doppio clic su FRAGMIND.exe in questa cartella.
+Non serve internet, non serve una GPU e non vengono inviati dati all'esterno.
+
+Ambito e stato
+--------------
+FRAGMIND non esegue segmentazione automatica e non stima volumi. L'operatore
+traccia il perimetro di ogni blocco; il software misura il poligono chiuso.
+Le misure sono 2D apparenti. Senza c_esterno non si calcolano Krumbein, Zingg
+o il triangolo di Sneed & Folk.
+
+Questa è una PRE-RELEASE 2.1.0: la validazione dell'arrotondamento sotto
+rumore di clic ±1,5 px non è completa. Le classi di arrotondamento sono
+provvisorie; i valori <0,12 sono riportati come “fuori scala”.
+
+Flusso di lavoro
+----------------
+1. Nuovo progetto (Ctrl+N).
+2. Importa un'immagine JPG, PNG o TIFF (Ctrl+I).
+3. Calibra con DUE segmenti ortogonali e le distanze reali note. Senza
+   calibrazione le misure restano in pixel.
+4. Disegna la ROI.
+5. Traccia i blocchi con Vertici o Pennello. Se un nuovo poligono interseca
+   uno esistente, scegli Sopra, Sotto o Errore (ritaglia).
+6. Ctrl+Z / Ctrl+Y annullano o ripetono; ogni modifica è salvata.
+7. Controlla la tabella e il riepilogo, regola la soglia D_eq, genera il
+   report PDF o esporta CSV/Excel.
+
+Misure principali
+-----------------
+- Area e perimetro del poligono visibile.
+- L = Feret massimo, W = Feret minimo.
+- D_eq = diametro del cerchio di pari area.
+- Riley = sqrt(Di/Dc); circolarità, solidità, convessità, W/L.
+- Arrotondamento = apertura morfologica (stima Wadell), classi Powers.
+- Matrice = 1 − area(unione visibile ∩ ROI)/area(ROI); non è una
+  composizione mineralogica.
+- Spazio interblocco = distanza minima bordo-bordo; sotto la risoluzione è
+  riportato “< risoluzione”.
+
+Dati, report e riproducibilità
+------------------------------
+- Gli originali non vengono modificati: copia nel progetto e hash SHA-256.
+- Il progetto contiene SQLite (schema 4), poligoni, ROI, calibrazione,
+  report, export e un file LEGGIMI.
+- Il report usa solo il nome del file, mai percorsi assoluti.
+- La bibliografia è in references.bib; ogni parametro ha una chiave citata.
+
+Licenza e problemi
+------------------
+Codice GPL-3.0-or-later (vedi LICENSE); dipendenze in THIRD_PARTY_LICENSES.md.
+Qt/PySide6 è LGPL: non usare build statica.
+Log: %LOCALAPPDATA%\FRAGMIND\FRAGMIND\fragmind.log
+Test diagnostico: FRAGMIND.exe --self-test --self-test-report selftest.json
+
+Documentazione completa: README.md e docs/VALIDATION.md.

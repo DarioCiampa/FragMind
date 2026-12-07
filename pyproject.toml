@@ -1,0 +1,17 @@
+[project]
+name = "fragmind"
+version = "2.1.0"
+description = "Manuale mappatura 2D dei blocchi su immagini UAV"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+ignore = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

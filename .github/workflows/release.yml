@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Test before build
+        env:
+          QT_QPA_PLATFORM: offscreen
+          MPLBACKEND: Agg
+        run: python -m pytest -q tests/test_citations.py tests/test_p0_geometry.py tests/test_p0_roundness_validation.py
+      - name: Build
+        run: python -m PyInstaller --clean --noconfirm fragmind.spec
+      - name: Package
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zip = "FRAGMIND_${tag}_windows_x64.zip"
+          # Copia README, LICENSE, CHANGELOG, CITATION e docs nella radice dello ZIP
+          # (PyInstaller li mette solo in _internal/), poi crea archivio e checksum.
+          python package_release.py --build-dir dist/FRAGMIND --zip $zip --sha256
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Publish pre-release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zip = "FRAGMIND_${tag}_windows_x64.zip"
+          gh release create $tag $zip "$zip.sha256" --prerelease --title "FRAGMIND $tag (pre-release)" --notes "Pre-release: validazione dell'arrotondamento sotto rumore di clic non completata. Verificare SHA-256 e i limiti nel README."

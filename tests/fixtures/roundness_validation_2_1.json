@@ -1,0 +1,29 @@
+{
+  "Meneuve": {
+    "n": 86,
+    "n_roundness": 63,
+    "roundness_median": 0.08203792572021486,
+    "roundness_mean": 0.09488555363246373,
+    "slope_roundness_vs_halfwidth": 0.2697260747110618,
+    "below_012": 46,
+    "median_r_px": 14.5523457827236
+  },
+  "Tartaruga": {
+    "n": 109,
+    "n_roundness": 52,
+    "roundness_median": 0.0637979507446289,
+    "roundness_mean": 0.07153516549330491,
+    "slope_roundness_vs_halfwidth": 0.22969857966811838,
+    "below_012": 48,
+    "median_r_px": 12.016446921002704
+  },
+  "PlanaVal": {
+    "n": 139,
+    "n_roundness": 96,
+    "roundness_median": 0.07282066345214844,
+    "roundness_mean": 0.08649996916453044,
+    "slope_roundness_vs_halfwidth": 0.1326639916610499,
+    "below_012": 85,
+    "median_r_px": 14.480751286787807
+  }
+}

@@ -1,0 +1,62 @@
+# Ambiente e build
+.venv/
+venv/
+build/
+dist/
+release/
+*.spec.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Report e log locali
+selftest_report.json
+exe_selftest.json
+selftest_2.json
+*.log
+
+# Dati personali, immagini e progetti: mai nel repository
+*.fragmind/
+*.fragmind
+*.sqlite
+*.sqlite3
+*.JPG
+*.JPEG
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+!tests/data/granite_chippings_cc0_1280.jpg
+realdata/
+VERIFICA_TECNICA.txt
+GITHUB_PUBLISH.md
+.cloud-attachments/
+
+# Agente / editor
+.freebuff/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Progetti e output locali generati durante le prove
+*.fragmind/project.sqlite3-journal
+*.fragmind/exports/*
+*.fragmind/reports/*
+
+# Cartella di pubblicazione locale (sorgenti + ZIP), rigenerabile
+Pub_Git/
+
+# Pacchetti di pubblicazione: allegati alla Release, non al repository
+release/
+*.zip
+*.zip.sha256
+Pub_Git/
