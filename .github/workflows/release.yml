@@ -43,4 +43,10 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           $zip = "FRAGMIND_${tag}_windows_x64.zip"
-          gh release create $tag $zip "$zip.sha256" --prerelease --title "FRAGMIND $tag (pre-release)" --notes "Pre-release: validazione dell'arrotondamento sotto rumore di clic non completata. Verificare SHA-256 e i limiti nel README."
+          gh release view $tag --json tagName *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $zip "$zip.sha256" --clobber
+            gh release edit $tag --prerelease
+          } else {
+            gh release create $tag $zip "$zip.sha256" --prerelease --title "FRAGMIND $tag (pre-release)" --notes "Pre-release: validazione dell'arrotondamento sotto rumore di clic non completata. Verificare SHA-256 e i limiti nel README."
+          }
